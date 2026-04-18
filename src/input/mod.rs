@@ -468,7 +468,7 @@ impl State {
                 }
 
                 if this.niri.exit_confirm_dialog.is_open() && pressed {
-                    if raw == Some(Keysym::Return) {
+                    if raw == Some(Keysym::Return) && !this.niri.is_locked() {
                         info!("quitting after confirming exit dialog");
                         this.niri.stop_signal.stop();
                     }
@@ -4592,9 +4592,7 @@ fn should_reset_pointer_inactivity_timer<I: InputBackend>(event: &InputEvent<I>)
 fn allowed_when_locked(action: &Action) -> bool {
     matches!(
         action,
-        Action::Quit(_)
-            | Action::ChangeVt(_)
-            | Action::Suspend
+        Action::Suspend
             | Action::PowerOffMonitors
             | Action::PowerOnMonitors
             | Action::SwitchLayout(_)
